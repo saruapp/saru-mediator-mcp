@@ -40,6 +40,56 @@ Sadeleştirme türleri: `birebir` · `birleşik araç` (varlık + `operation`) �
 | `aiApi.extract` (AI model çıkarımı), `extractStatus`, `queueStats`, `cancelExtract`, `extractionRecords`, `extractionRecord`, `deleteExtractionRecord` + chatbot/semantik arama uçları | AI model çağrıları — ajanın kendisi zaten bir dil modeli (MCP-SPEC §2/§7.5). Deterministik çıkarım dahildir. | 2026-12-18 |
 | `auth` uçları: signin, signup, send/verify e-posta-SMS, refresh, me | Araç değil: giriş `saru-mediator-mcp setup` CLI komutuyla; hesap açma/doğrulama insan etkileşimi gerektirir → portal/signup | 2026-12-18 |
 
+## Makine-okunur tablolar (parite denetimi)
+
+`tools/mcp-parity-audit.mjs` (monorepo) `portal.api.ts`'teki her metodu bu iki tabloyla
+karşılaştırır. Bu tablolara satır eklenmeden yeni bir portal API metodu kapsam dışı
+sayılamaz; Faz 2'de her yeni araç eşlemesi buraya işlenir.
+
+### Eşleme tablosu
+
+<!-- parity:mapping:start -->
+| Metot | Araç | İşlem |
+|---|---|---|
+| casesApi.list | cases | list |
+| casesApi.get | cases | get |
+| casesApi.create | cases | create |
+| casesApi.update | cases | update |
+| casesApi.remove | cases | delete |
+| contactsApi.list | contacts | list |
+| contactsApi.create | contacts | create |
+| contactsApi.update | contacts | update |
+| contactsApi.remove | contacts | delete |
+| catalogsApi.bureaus | bureaus | list/create/update/delete |
+| catalogsApi.casetypes | casetypes | list/create/update/delete |
+| catalogsApi.caseResults | case_results | list/create/update/delete |
+| documentsApi.list | documents | list |
+| documentsApi.listByCase | documents | list (caseId) |
+| documentsApi.content | documents | get + content |
+| documentsApi.remove | documents | delete |
+| documentsApi.upload | documents_upload | upload |
+| documentsApi.generate | documents_generate | generate |
+| documentsApi.preview | documents_preview | preview |
+| lawyerProfileApi.get | profile | get |
+| lawyerProfileApi.upsert | profile | upsert |
+| aiApi.extractDeterministic | extract_deterministic | extract |
+| aiApi.schemas | extraction_schemas | list |
+<!-- parity:mapping:end -->
+
+### Dışlama tablosu
+
+<!-- parity:exclusions:start -->
+| Metot | Gerekçe |
+|---|---|
+| aiApi.extract | AI model çağrısı (MCP-SPEC §7.5) |
+| aiApi.extractStatus | AI iş kuyruğu (model çağrısı işi) |
+| aiApi.queueStats | AI kuyruğu |
+| aiApi.cancelExtract | AI işi iptali |
+| aiApi.extractionRecords | AI çıkarım kayıtları |
+| aiApi.extractionRecord | AI çıkarım kaydı |
+| aiApi.deleteExtractionRecord | AI çıkarım kaydı silme |
+<!-- parity:exclusions:end -->
+
 ## Faz 2 — planlı (henüz eşlenmedi)
 
 `portal.api.ts` yüzeyinin kalanı bu fazda araçlara bağlanır ve bu tabloya

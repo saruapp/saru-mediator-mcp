@@ -1,0 +1,40 @@
+{
+  "name": "saru-mediator-mcp",
+  "version": "0.1.0",
+  "description": "Saru Arabuluculuk için açık kaynak MCP sunucusu — kendi AI ajanınızdan çalışma alanınıza araç erişimi (MIT)",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "saru-mediator-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "saru",
+    "mediation",
+    "arabuluculuk"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:stdio": "npm run build && SARU_STDIO_E2E=1 vitest run test/stdio.e2e.test.ts",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

@@ -48,7 +48,10 @@ describe('setupCloud — cloud girişi (MCP-SPEC §6)', () => {
       email: 'ali@example.com',
     });
     expect(JSON.parse(readFileSync(configFile, 'utf8'))).toEqual(config);
-    expect(statSync(configFile).mode & 0o777).toBe(0o600);
+    // Windows NTFS POSIX 0600 mod bitlerini raporlamaz (MCP-SPEC §4.4).
+    if (process.platform !== 'win32') {
+      expect(statSync(configFile).mode & 0o777).toBe(0o600);
+    }
   });
 
   it('--api-url override edilirse istek oraya gider', async () => {

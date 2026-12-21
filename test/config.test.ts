@@ -204,7 +204,10 @@ describe('saveTokens (MCP-SPEC §4.4)', () => {
       accessToken: 'new-access',
       refreshToken: 'new-refresh',
     });
-    expect(statSync(file).mode & 0o777).toBe(0o600);
+    // Windows NTFS POSIX 0600 mod bitlerini raporlamaz (MCP-SPEC §4.4).
+    if (process.platform !== 'win32') {
+      expect(statSync(file).mode & 0o777).toBe(0o600);
+    }
   });
 
   it('cloud config: apiUrl/email korunur; refreshToken verilmezse eskisi kalır', async () => {

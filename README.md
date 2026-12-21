@@ -31,17 +31,32 @@ Sihirbaz kurulu AI ajanlarını (Claude Code/Desktop, Codex CLI, OpenCode) algı
 seçtiğiniz ajanlara yerleşik sürümü yazar, mevcut `npx` kaydını onayınızla yerleşik
 sürüme geçirir; yerel (Saru Desktop) / bulut modunu seçebilirsiniz.
 
-### Windows — tek dosya binary
+### Windows — tek dosya binary (elle kayıt)
 
 - `saru-mediator-mcp-windows-x64.zip` → çıkarın (ör. `%LOCALAPPDATA%\Saru\`); ajan
-  kaydında `command` olarak exe'nin tam yolu, `args` olarak `["--desktop"]`. İlk
-  çalıştırmada SmartScreen uyarısı çıkabilir → "Daha fazla bilgi → Yine de çalıştır".
-  (Görsel kurulum sihirbazı ve Microsoft Store paketi yolda.)
+  kaydında `command` alanına **Saru MCP binary'sinin (exe'nin) tam yolunu**, `args`
+  alanına `["--desktop"]` yazın (cloud için `args = []`). İlk çalıştırmada SmartScreen
+  uyarısı çıkabilir → "Daha fazla bilgi → Yine de çalıştır". (Görsel kurulum sihirbazı
+  ve Microsoft Store paketi yolda.)
 
-### Tek dosya binary (Linux, elle kayıt)
+### Tek dosya binary (Linux, elle kayıt — yedek yol)
 
-- `saru-mediator-mcp-linux-x64.tar.gz` → `~/.local/bin/` altına çıkarın —
-  `chmod +x ~/.local/bin/saru-mediator-mcp-linux-x64`; ajan kaydında tam yolu verin.
+Installer yerine binary'yi elle kullanmak isterseniz:
+
+- `saru-mediator-mcp-linux-x64.tar.gz` → `~/.local/bin/` altına çıkarın ve
+  `chmod +x ~/.local/bin/saru-mediator-mcp-linux-x64` yapın.
+- Ajan kaydındaki `command` alanına **ajanın/CLI'nin değil, bu MCP binary'sinin tam
+  yolunu** yazın. Örnek — Codex (`~/.codex/config.toml`):
+
+  ```toml
+  [mcp_servers.saru]
+  command = "/home/<kullanici>/.local/bin/saru-mediator-mcp-linux-x64"
+  args = ["--desktop"]   # bulut hesabı için: args = []
+  ```
+
+  Tam yol, `~/.local/bin` PATH'te olmadığında da çalışır. Görsel kurulum sihirbazı
+  (`.deb` / `.AppImage`) binary'yi `~/.local/bin/saru-mediator-mcp` altına kopyalar ve
+  bu yolu ajan config'ine sizin adınıza yazar — elle kurulumda bu adım gerekmez.
 - Bütünlük: `SHA256SUMS.txt`.
 - macOS: `npx -y saru-mediator-mcp --desktop`.
 

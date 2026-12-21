@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.2] — 2026-12-21
+
+### Değişenler
+- README: elle binary kurulumunda ajan kaydindaki command alaninin MCP binary tam yolu oldugu ornekle netlestirildi.
+
 ## [0.2.1] — 2026-12-21
 
 ### Değişenler

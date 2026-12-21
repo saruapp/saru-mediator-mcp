@@ -14,18 +14,35 @@ deterministik belge çıkarımı.
 - Lisans: **MIT**. Sözleşme/karar kaydı: monorepo `docs/MCP-SPEC.md` ve
   [`docs/SIMPLIFICATIONS.md`](./docs/SIMPLIFICATIONS.md).
 
-## Kurulum — Node/npm olmadan (tek dosya binary)
+## Kurulum (Windows / Linux)
 
-Windows ve Linux için tek dosya binary'ler GitHub Releases'ta yayınlanır (Node/npm
-gerekmez):
+Node/npm gerekmez. Güncel sürümü
+[Releases](https://github.com/saruapp/saru-mediator-mcp/releases/latest)
+sayfasından indirin.
 
-- **Windows:** `saru-mediator-mcp-windows-x64.zip` → çıkarın (ör. `%LOCALAPPDATA%\Saru\`);
-  ajan kaydında `command` olarak exe'nin tam yolu, `args` olarak `["--desktop"]`.
-  İlk çalıştırmada SmartScreen uyarısı çıkabilir → "Daha fazla bilgi → Yine de çalıştır".
-- **Linux:** `saru-mediator-mcp-linux-x64.tar.gz` → `~/.local/bin/` altına çıkarın —
+### Linux — kurulum sihirbazı (`.deb` / `.AppImage`)
+
+- **Ubuntu / Pardus ve Debian tabanlılar:** `saru-mcp-installer-*-linux-x64.deb` →
+  `sudo apt install ./saru-mcp-installer-*.deb` ya da çift tıkla.
+- **Diğer dağıtımlar:** `saru-mcp-installer-*-linux-x64.AppImage` →
+  `chmod +x saru-mcp-installer-*.AppImage` ve çalıştır.
+
+Sihirbaz kurulu AI ajanlarını (Claude Code/Desktop, Codex CLI, OpenCode) algılar;
+seçtiğiniz ajanlara yerleşik sürümü yazar, mevcut `npx` kaydını onayınızla yerleşik
+sürüme geçirir; yerel (Saru Desktop) / bulut modunu seçebilirsiniz.
+
+### Windows — tek dosya binary
+
+- `saru-mediator-mcp-windows-x64.zip` → çıkarın (ör. `%LOCALAPPDATA%\Saru\`); ajan
+  kaydında `command` olarak exe'nin tam yolu, `args` olarak `["--desktop"]`. İlk
+  çalıştırmada SmartScreen uyarısı çıkabilir → "Daha fazla bilgi → Yine de çalıştır".
+  (Görsel kurulum sihirbazı ve Microsoft Store paketi yolda.)
+
+### Tek dosya binary (Linux, elle kayıt)
+
+- `saru-mediator-mcp-linux-x64.tar.gz` → `~/.local/bin/` altına çıkarın —
   `chmod +x ~/.local/bin/saru-mediator-mcp-linux-x64`; ajan kaydında tam yolu verin.
 - Bütünlük: `SHA256SUMS.txt`.
-- Görsel kurulum sihirbazı (Windows/Linux) yolda; şimdilik `npx` ya da yukarıdaki binary.
 - macOS: `npx -y saru-mediator-mcp --desktop`.
 
 ## Hızlı başlangıç — Desktop (ücretsiz)

@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.1] — 2026-12-21
+
+### Değişenler
+- Kurulum: Linux .deb ve .AppImage kurulum sihirbazi paketleri + README kurulum bolumu.
+
 ## [0.2.0] — 2026-12-21
 
 ### Değişenler

@@ -1,6 +1,6 @@
 {
   "name": "saru-mediator-mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Saru Arabuluculuk için açık kaynak MCP sunucusu — kendi AI ajanınızdan çalışma alanınıza araç erişimi (MIT)",
   "license": "MIT",
   "repository": {

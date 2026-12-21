@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.1] — 2026-12-21
+
+### Değişenler
+- Yayınlama altyapısı: release script, CHANGELOG, npm ci lockfile ve CI tag/stdio kontrolleri.
+
 ## [0.1.0] — 2026-12-18
 
 ### Değişenler

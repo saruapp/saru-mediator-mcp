@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.3] — 2026-12-21
+
+### Değişenler
+- package.json keywords guncellemesi (saruapp).
+
 ## [0.2.2] — 2026-12-21
 
 ### Değişenler

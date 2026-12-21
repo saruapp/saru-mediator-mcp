@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.0] — 2026-12-21
+
+### Değişenler
+- Tek dosya binary dağıtımı: Linux/Windows bun compile, GitHub Release assetleri (tar.gz/zip/checksums) ve stdio bundle smoke testi.
+
 ## [0.1.1] — 2026-12-21
 
 ### Değişenler

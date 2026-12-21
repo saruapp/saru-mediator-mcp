@@ -33,3 +33,33 @@ jobs:
       - run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  binaries:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+      - run: npm ci
+      - run: npm run bundle:linux
+      - run: npm run bundle:windows
+      - run: npm run test:bundle
+      - name: Paketle (tar.gz + zip + checksums)
+        run: |
+          mkdir -p release-assets
+          tar -C dist-bin -czf release-assets/saru-mediator-mcp-linux-x64.tar.gz saru-mediator-mcp-linux-x64
+          (cd dist-bin && zip -q ../release-assets/saru-mediator-mcp-windows-x64.zip saru-mediator-mcp-windows-x64.exe)
+          (cd release-assets && sha256sum saru-mediator-mcp-linux-x64.tar.gz saru-mediator-mcp-windows-x64.zip > SHA256SUMS.txt)
+      - name: GitHub Release'e yükle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || \
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" release-assets/* --clobber

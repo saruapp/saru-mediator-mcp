@@ -7,12 +7,26 @@ deterministik belge çıkarımı.
 
 - **Ücretsiz (lokal):** Saru Desktop açıkken yerel çalışma alanı — tüm araçlar sınırsız,
   sunucuya istek gitmez.
-- **Ücretli (cloud hesabı):** aynı sunucu bulut API'ye konuşur; mevcut üyelik/coin kapıları
+- **Ücretli (cloud hesabı):** aynı sunucu bulut API'ye konuşur; mevcut üyelik kapıları
   sunucuda aynen geçerlidir.
 - AI model çağrıları (Saru AI sohbet/çıkarım) MCP araç listesinde **yer almaz** — ajanın
   kendisi zaten bir modeldir. Model çağırmayan deterministik çıkarım dahildir.
 - Lisans: **MIT**. Sözleşme/karar kaydı: monorepo `docs/MCP-SPEC.md` ve
   [`docs/SIMPLIFICATIONS.md`](./docs/SIMPLIFICATIONS.md).
+
+## Kurulum — Node/npm olmadan (tek dosya binary)
+
+Windows ve Linux için tek dosya binary'ler GitHub Releases'ta yayınlanır (Node/npm
+gerekmez):
+
+- **Windows:** `saru-mediator-mcp-windows-x64.zip` → çıkarın (ör. `%LOCALAPPDATA%\Saru\`);
+  ajan kaydında `command` olarak exe'nin tam yolu, `args` olarak `["--desktop"]`.
+  İlk çalıştırmada SmartScreen uyarısı çıkabilir → "Daha fazla bilgi → Yine de çalıştır".
+- **Linux:** `saru-mediator-mcp-linux-x64.tar.gz` → `~/.local/bin/` altına çıkarın —
+  `chmod +x ~/.local/bin/saru-mediator-mcp-linux-x64`; ajan kaydında tam yolu verin.
+- Bütünlük: `SHA256SUMS.txt`.
+- Görsel kurulum sihirbazı (Windows/Linux) yolda; şimdilik `npx` ya da yukarıdaki binary.
+- macOS: `npx -y saru-mediator-mcp --desktop`.
 
 ## Hızlı başlangıç — Desktop (ücretsiz)
 
@@ -106,19 +120,19 @@ istemcinizin MCP dokümanına bakın.
 
 ## Araçlar (Faz 1)
 
-| Araç | Açıklama |
-|------|----------|
-| `cases` | `list` · `get` · `create` · `update` · `delete` (ops. `revision` → `If-Match`) |
-| `contacts` | `list` · `create` · `update` · `delete` |
-| `bureaus` · `casetypes` · `case_results` | `list` · `create` · `update` · `delete` |
-| `documents` | `list` (ops. `caseId`) · `get` (metadata) · `content` (base64) · `delete` |
-| `profile` | `get` · `upsert` |
-| `documents_upload` | Dosyaya belge yükle (base64 içerik) |
-| `documents_generate` | Şablondan belge üret (ops. PDF/DOCX eş kopya) |
-| `documents_preview` | Belge önizleme HTML'i |
-| `extraction_schemas` | Deterministik çıkarım şemaları (`schemaId` kaynağı) |
-| `extract_deterministic` | Belgeden deterministik alan/parti çıkarımı (model çağırmaz) |
-| `case_create_from_document` | **Kompozit:** belgeyi yükle → çıkar → katalog/kişi bul-veya-oluştur → dosya aç → belgeyi bağla |
+| Araç                                     | Açıklama                                                                                       |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `cases`                                  | `list` · `get` · `create` · `update` · `delete` (ops. `revision` → `If-Match`)                 |
+| `contacts`                               | `list` · `create` · `update` · `delete`                                                        |
+| `bureaus` · `casetypes` · `case_results` | `list` · `create` · `update` · `delete`                                                        |
+| `documents`                              | `list` (ops. `caseId`) · `get` (metadata) · `content` (base64) · `delete`                      |
+| `profile`                                | `get` · `upsert`                                                                               |
+| `documents_upload`                       | Dosyaya belge yükle (base64 içerik)                                                            |
+| `documents_generate`                     | Şablondan belge üret (ops. PDF/DOCX eş kopya)                                                  |
+| `documents_preview`                      | Belge önizleme HTML'i                                                                          |
+| `extraction_schemas`                     | Deterministik çıkarım şemaları (`schemaId` kaynağı)                                            |
+| `extract_deterministic`                  | Belgeden deterministik alan/parti çıkarımı (model çağırmaz)                                    |
+| `case_create_from_document`              | **Kompozit:** belgeyi yükle → çıkar → katalog/kişi bul-veya-oluştur → dosya aç → belgeyi bağla |
 
 Kalan tüm uçlar (abonelik, sync, tarife, Excel aktarımı, editör, admin, …) Faz 2'de araç
 olarak eklenecektir; eşleme ve bilinçli dışlamalar `docs/SIMPLIFICATIONS.md`'de izlenir.
@@ -127,10 +141,10 @@ eşlenir.
 
 ## Ortam değişkenleri (gelişmiş)
 
-| Değişken | Anlam |
-|----------|-------|
+| Değişken                      | Anlam                                                     |
+| ----------------------------- | --------------------------------------------------------- |
 | `SARU_API_URL` + `SARU_TOKEN` | Doğrudan API adresi + token (ikisi birlikte; refresh yok) |
-| `SARU_CONNECTION_FILE` | `connection.json` yolu override'ı (`--desktop` modu) |
+| `SARU_CONNECTION_FILE`        | `connection.json` yolu override'ı (`--desktop` modu)      |
 
 Öncelik: `--desktop` (bağlantı dosyası) > env > cloud `config.json`.
 

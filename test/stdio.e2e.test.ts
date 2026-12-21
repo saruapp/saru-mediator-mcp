@@ -15,9 +15,11 @@ import { describe, expect, it } from 'vitest';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cliPath = join(here, '..', 'dist', 'cli.js');
-const enabled = process.env.SARU_STDIO_E2E === '1' && existsSync(cliPath);
+/** Bundle edilmiş tek-dosya binary ile smoke (Faz 1 dağıtımı): `SARU_STDIO_BIN` yolu. */
+const binPath = process.env.SARU_STDIO_BIN;
+const enabled = process.env.SARU_STDIO_E2E === '1' && existsSync(binPath ?? cliPath);
 
-describe.skipIf(!enabled)('stdio e2e — dist/cli.js (MCP-SPEC §9)', () => {
+describe.skipIf(!enabled)('stdio e2e — CLI/binary (MCP-SPEC §9)', () => {
   it('initialize + tools/list gerçek stdio üzerinden çalışır', async () => {
     const dir = mkdtempSync(join(tmpdir(), 'saru-mcp-stdio-'));
     const connectionFile = join(dir, 'connection.json');
@@ -39,8 +41,8 @@ describe.skipIf(!enabled)('stdio e2e — dist/cli.js (MCP-SPEC §9)', () => {
     env.SARU_CONNECTION_FILE = connectionFile;
 
     const transport = new StdioClientTransport({
-      command: process.execPath,
-      args: [cliPath, '--desktop'],
+      command: binPath ?? process.execPath,
+      args: binPath ? ['--desktop'] : [cliPath, '--desktop'],
       env,
     });
     const client = new Client({ name: 'saru-stdio-test', version: '1.0.0' });

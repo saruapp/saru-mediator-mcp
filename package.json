@@ -33,6 +33,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:stdio": "npm run build && SARU_STDIO_E2E=1 vitest run test/stdio.e2e.test.ts",
+    "bundle:linux": "bun build src/cli.ts --compile --minify --outfile dist-bin/saru-mediator-mcp-linux-x64",
+    "bundle:windows": "bun build src/cli.ts --compile --minify --target=bun-windows-x64 --outfile dist-bin/saru-mediator-mcp-windows-x64.exe",
+    "test:bundle": "SARU_STDIO_E2E=1 SARU_STDIO_BIN=dist-bin/saru-mediator-mcp-linux-x64 vitest run test/stdio.e2e.test.ts",
     "lint": "tsc --noEmit",
     "release": "node scripts/release.mjs",
     "clean": "rm -rf dist"

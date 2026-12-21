@@ -13,8 +13,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
       - run: npm ci
       - run: npm run lint
       - run: npm run build
       - run: npm test
       - run: npm run test:stdio
+      - run: npm run bundle:linux
+      - run: npm run test:bundle

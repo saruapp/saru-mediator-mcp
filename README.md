@@ -149,6 +149,9 @@ npm run lint        # tsc --noEmit
 npm test            # Vitest (unit)
 npm run build       # dist/ (tsc)
 npm run test:stdio  # build + gerçek stdio MCP smoke
+
+# Sürüm yayını (lint+test+build+stdio → CHANGELOG → commit+tag+push; CI npm'e basar)
+npm run release patch -- --note "Düzeltme özeti"
 ```
 
 Opsiyonel: `SARU_E2E_API_URL` + `SARU_E2E_TOKEN` verilirse integration testi çalışan bir

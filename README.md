@@ -11,7 +11,7 @@ deterministik belge çıkarımı.
   sunucuda aynen geçerlidir.
 - AI model çağrıları (Saru AI sohbet/çıkarım) MCP araç listesinde **yer almaz** — ajanın
   kendisi zaten bir modeldir. Model çağırmayan deterministik çıkarım dahildir.
-- Lisans: **MIT**. Sözleşme/karar kaydı: monorepo `docs/MCP-SPEC.md` ve
+- Lisans: **MIT + NO CLAUDE (MITNC-1.0)**. Sözleşme/karar kaydı: monorepo `docs/MCP-SPEC.md` ve
   [`docs/SIMPLIFICATIONS.md`](./docs/SIMPLIFICATIONS.md).
 
 ## Kurulum (Windows / Linux)
@@ -204,4 +204,4 @@ Opsiyonel: `SARU_E2E_API_URL` + `SARU_E2E_TOKEN` verilirse integration testi ça
 backend'e karşı CRUD round-trip yapar.
 
 Bu depo, `saruapp/saru-nx` monorepo'sunda `packages/saru-mediator-mcp` altında submodule
-olarak da kullanılır. Lisans MIT — [`LICENSE`](./LICENSE).
+olarak da kullanılır. Lisans MIT + NO CLAUDE (MITNC-1.0) — [`LICENSE`](./LICENSE).

@@ -2,7 +2,7 @@
   "name": "saru-mediator-mcp",
   "version": "0.2.4",
   "description": "Saru Arabuluculuk için açık kaynak MCP sunucusu — kendi AI ajanınızdan çalışma alanınıza araç erişimi (MIT)",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/saruapp/saru-mediator-mcp.git"

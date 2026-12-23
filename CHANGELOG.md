@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.5] — 2026-12-23
+
+### Değişenler
+- Lisans MIT → MIT + NO CLAUDE (MITNC-1.0).
+
 ## [0.2.4] — 2026-12-23
 
 ### Değişenler

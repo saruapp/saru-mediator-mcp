@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.6] — 2026-12-29
+
+### Değişenler
+- Homepage/README bağlantıları saruapp.tech/open-source/saru-mediator-mcp adresine yönlendirildi.
+
 ## [0.2.5] — 2026-12-23
 
 ### Değişenler

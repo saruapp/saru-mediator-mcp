@@ -1,5 +1,7 @@
 # saru-mediator-mcp
 
+SARU: [saruapp.tech/open-source/saru-mediator-mcp](https://saruapp.tech/open-source/saru-mediator-mcp)
+
 Saru Arabuluculuk için açık kaynak **MCP (Model Context Protocol)** sunucusu.
 Kendi AI ajanınızdan (Claude Code/Desktop, Codex CLI, OpenCode, DeepSeek harness…) Saru
 çalışma alanınıza araç erişimi: dava/kişi/katalog yönetimi, belge yükleme ve üretme,
